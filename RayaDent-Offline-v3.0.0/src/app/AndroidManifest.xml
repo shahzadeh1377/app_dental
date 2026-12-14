@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.rayadent.app"
+    android:versionCode="110"
+    android:versionName="3.0.0">
+
+    <!-- عمداً هیچ مجوز شبکه‌ای وجود ندارد — اپ کاملاً آفلاین است -->
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34" />
+
+    <application
+        android:name=".App"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/AppTheme"
+        android:supportsRtl="true"
+        android:allowBackup="false">
+
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".SetupActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".OrdersActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".OrderEditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".OrderDetailActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".PatientsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".FinanceActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SettingsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".LockActivity" android:exported="false" />
+
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="com.rayadent.app.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
